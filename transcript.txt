@@ -1,0 +1,240 @@
+TRANSCRIPT - A1 Mid-Term In-Class Test: topic briefing by the lecturer
+Source audio : "11.08, 2 thg 12_.mp3"  (recorded 2 Dec 2026, ~5 min 41 s)
+Course       : ISYS2099 / ISYS3434 Database Applications (scope: Weeks 1-6)
+Test         : Saturday 5 Dec 2026, 10:00-11:30, 4 questions (see asm-annoucement.md)
+
+How this was made
+- Machine transcription (Whisper large-v3-turbo), then cleaned up by hand using the
+  course notes (week1.md ... week6.md) to fix misheard technical terms.
+- [brackets]  = a word corrected or inferred from context (original mishearing shown
+                in the RAW section at the bottom).
+- [?]         = unclear audio; the meaning is a best guess.
+- (...)       = inaudible / filler removed.
+- Classroom audio is noisy: check anything important against the RAW text.
+
+
+=====================================================================
+SUMMARY - THE 4 QUESTIONS
+=====================================================================
+
+Q1. INDEXING + SQL QUERIES  (Week 1 SQL review + Week 2 Indexing)
+    - Write SQL statements: joins, WHERE / SELECT, filtering.
+    - Create an index for the query.
+    - Use EXPLAIN and EXPLAIN ANALYZE.
+    - Explain why a query does a full table scan vs an index lookup.
+    - Know the four "challenging" query patterns from Week 1
+      (week1.md: Pattern 1-4; the lecturer singled out Pattern 2, "for all",
+      e.g. tutorial Q6 / Q12 - HAVING COUNT(*) = (SELECT COUNT(*) ...)).
+
+Q2. PARTITIONING  (Week 4)
+    - Create a partitioned table, including a MAXVALUE (catch-all) partition.
+    - Show whether partitioning helps: check that the query uses partition
+      PRUNING (EXPLAIN -> "partitions" column).
+    - If pruning does not happen because the query has a function on the column
+      (left-hand side of the WHERE condition, e.g. YEAR(order_date) = ...),
+      rewrite it so pruning works (sargable form / bare-column range).
+    - Add a new partition and DROP an old partition ("rolling window").
+
+Q3. QUERY OPTIMIZATION  (Week 3, plus composite indexes from Week 2)
+    - You are given an inefficient query; rewrite it to be more efficient.
+    - Use EXPLAIN and EXPLAIN ANALYZE to show the rewritten query is better
+      than the original.
+    - Propose an index: which column(s) to include and the ORDER of columns
+      in a composite index, so it matches your WHERE clause.
+    - Show the improvement with EXPLAIN / EXPLAIN ANALYZE again.
+    - NOTE: no query-tree drawing questions (they would need paper; everything
+      must be submitted on Canvas).
+
+Q4. FUNCTIONS / TRIGGERS / STORED PROCEDURES + TRANSACTIONS  (Week 5 + Week 6)
+    - Given a problem, write a function or a stored procedure (triggers also named).
+    - Possibly write a TRANSACTION inside the procedure
+      (START TRANSACTION ... COMMIT, with ROLLBACK if something goes wrong).
+    - Know ACID: Atomicity, Consistency, Isolation, Durability.
+    - Possible question: "Is this procedure ACID? If not, which ACID property
+      is violated?"
+
+Admin notes
+    - No paper submissions. Canvas is the only source of truth because the
+      degree is accredited by the ACS (Australian Computer Society), which
+      audits what is on Canvas.
+
+
+=====================================================================
+CLEANED TRANSCRIPT
+=====================================================================
+
+--- Question 1: Indexing ---
+[00:00] The [first] topic is about indexing.
+[00:03] So that's a specific problem here. We are trying to ask you to solve some of
+        the SQL statements (...) [joining], like WHERE, like SELECT, filtering.
+        Also you need to [create an] index,
+[00:20] and you need to use EXPLAIN and EXPLAIN ANALYZE.
+[00:31] You need to be able to explain [why] sometimes your query is doing the full
+        [table scan],
+[00:39] sometimes it's using the index lookup, based on the index.
+[00:47] And you need to know the challenging patterns in [Week 1]. So we have four
+        different challenging patterns as well.
+[00:58] The question we ask is (...) ["for all"], pattern number two. [?]
+
+--- Question 2: Partitioning ---
+[01:03] [Question] number two, [it'll] be about [partitioning].
+[01:08] So definitely we're going to ask you: can you create a partitioning,
+[01:12] and do you know how to create a MAXVALUE [partition].
+[01:17] You need to know how you can know if partitioning is helpful or not,
+        [whether the query is] using partitioning.
+[01:27] Right, exactly.
+[01:29] You want to show that your [partitioning] will be useful by seeing that your
+        [query is using partition pruning].
+[01:36] Sometimes your [query is not] using partitioning just simply because
+[01:41] the [query] is not efficient enough:
+[01:45] there are functions on the left-hand side that you need to rewrite, to make
+        sure that [it] stops using them.
+[01:56] You need to know how to create a [new partition],
+[02:00] [and] also need to know how to drop [a partition].
+[02:03] So that is a rolling window, right? [You are adding the new one]
+[02:07] and you are dropping the old [partition].
+
+--- Question 3: Query optimization ---
+[02:10] Problem number three is the query optimization. This is [where] you [get a]
+        query. I will give you some query,
+[02:17] [the query is not efficient]. [?]
+[02:21] You need to rewrite [it in a] more efficient way.
+[02:25] [You] need to use EXPLAIN and EXPLAIN ANALYZE to show me that the [refactored
+        query is] better than the [original].
+[02:33] [?] (...) [maybe the query is not wrong, but it's not efficient]. [?]
+[02:38] And then tell me how to create the index.
+[02:47] I mean, what [columns] would [you include] in that,
+[02:49] the order of the columns (...) [?]
+[02:52] because that's going to match your [WHERE clause]. [?]
+[02:57] Right, and then you should show all that.
+[03:01] When you create that, [you] show there's improvement
+[03:04] [via EXPLAIN and EXPLAIN ANALYZE].
+
+--- Question 4: Functions, triggers, procedures + transactions ---
+[03:09] [The fourth question] is about function, trigger and procedure. So
+        technically, I [will] provide you a problem and ask you to write a function
+        [or] procedure.
+[03:21] Potentially you might need to write a
+[03:27] [transaction] inside.
+[03:32] So it could go, [?] (...) [a transaction] (...)
+[03:37] [a transaction] here, meaning that
+[03:40] there's potential rollback
+[03:43] if [things] went wrong.
+[03:51] And you need to know about ACID, meaning
+[03:54] atomicity, [consistency], all of that.
+[03:58] So I [might be]
+[04:04] asking you: is this procedure ACID?
+[04:10] If not,
+[04:11] which component of ACID is [violated]?
+[04:20] That's it, guys.
+
+--- Note: no query trees ---
+[04:22] So, (...) after some thought,
+[04:29] I can see that we [won't] do any query [tree] anymore.
+[04:37] What is the [problem with doing a query tree]? Compared to
+[04:40] [last offering], because [last offering]
+[04:43] [?] I had to hand out the paper to you guys,
+[04:47] and then you [drew] (...) [?]
+[04:50] Beautiful.
+[04:52] It's really beautiful, or it's really
+[04:56] difficult to read, and I have to bring it back, I have to mark on that.
+
+--- Note: Canvas only ---
+[05:03] [As you may] know, our Bachelor of IT and [Software] Engineering has been
+        accredited by [the] ACS, the Australian Computer Society, meaning that
+        every [few] years, maybe every four or five years, they will check our
+        Canvas to see [whether] all [the] deliverables are on Canvas [or] not.
+[05:21] So [Canvas] is the only source of truth,
+[05:23] meaning that it's not allowed to submit through any other form, like paper.
+[05:29] [We] don't do paper anymore. Everything has to be on [Canvas].
+[05:33] So [they are] checking the marking, and if we [submit outside Canvas]
+        (...) there will be a problem. [?]
+
+
+=====================================================================
+RAW MACHINE TRANSCRIPT (unedited, for reference)
+=====================================================================
+[00:00 - 00:02] The topic is about indexing.
+[00:03 - 00:19] So that's a specific problem here. We are trying to ask you to solve some of the SQL statements of SQL. Question in which one? Adjoining, like where, like select, filtering, also you need to click index.
+[00:20 - 00:24] and you need to use explain and analyze.
+[00:31 - 00:34] You need to be able to explain
+[00:35 - 00:38] sometimes while your query is doing the full lookup
+[00:39 - 00:43] Sometimes it's using the index lookup based on the index.
+[00:44 - 00:46] - Great.
+[00:47 - 00:48] and you need to know
+[00:50 - 00:51] the
+[00:52 - 00:57] challenging patterns in Bitcoin. So we have four different challenging patterns as well.
+[00:58 - 01:00] The question we ask is, wow, that's a good question.
+[01:01 - 01:03] Fall permit number two.
+[01:03 - 01:05] all SSN number two,
+[01:05 - 01:07] they'll be about fishnakes.
+[01:08 - 01:11] So definitely we're going to ask you, can you create a partitioning?
+[01:12 - 01:16] and you know how to create a max value functioning.
+[01:17 - 01:26] You need to know how can you know if partitioning is helpful or not. If using all partitioning
+[01:27 - 01:28] Right, exactly.
+[01:29 - 01:34] You want to show that your practitioner will be useful by seeing that your career is keeping practitioner.
+[01:36 - 01:41] Sometimes, your brain is using partitioning just simply because
+[01:41 - 01:45] the operating is not efficient enough.
+[01:45 - 01:50] there are functions on the left hand side that you need to rewrite that to make sure that
+[01:51 - 01:52] Stop using them.
+[01:56 - 01:59] You need to know how to create a thing about machine
+[02:00 - 02:02] also need to know how to drop partitioning.
+[02:03 - 02:04] So that is--
+[02:04 - 02:07] a rolling window, right?
+[02:07 - 02:09] and you are dropping the old machine.
+[02:10 - 02:16] Problem number three is the query optimization. This is what you got query. I will give you some query to you
+[02:17 - 02:19] The findings talking about officials
+[02:19 - 02:20] Um...
+[02:21 - 02:24] you need to rewrite the ring more efficient in the way.
+[02:25 - 02:32] We need to use this blend and this blend alive to show me that the R refractory acne better than the cupid.
+[02:33 - 02:34] All three.
+[02:34 - 02:37] but it's not raw maybe, but it's not percentage maybe.
+[02:38 - 02:42] and then tell me how to create the index.
+[02:43 - 02:46] That's a good idea.
+[02:47 - 02:49] I mean, what whole column would encompass it in that?
+[02:49 - 02:52] the order of the column and the pocket.
+[02:52 - 02:55] Because that's going to match your decimal.
+[02:57 - 03:00] - Right, and then you should show all that.
+[03:00 - 03:01] - Thank you.
+[03:01 - 03:04] When you create that, did you show there's improvement
+[03:04 - 03:06] and viral is plant and glanalyzed.
+[03:09 - 03:14] The protocol is about function trigger and procedure. So technically, I have to do some
+[03:16 - 03:19] provide you a problem and ask you to write a function on procedure.
+[03:20 - 03:21] Uh...
+[03:21 - 03:23] potentially
+[03:23 - 03:25] You might need to ride a
+[03:27 - 03:30] session inside
+[03:31 - 03:31] - Good girl.
+[03:32 - 03:36] So it could go, but one right section is that could go.
+[03:37 - 03:39] in the section here meaning that
+[03:40 - 03:42] meaning that there's potential rollback
+[03:43 - 03:44] if they went wrong.
+[03:47 - 03:47] you
+[03:51 - 03:54] and you need to know about acid, meaning
+[03:54 - 03:58] atomicity, resistancy, all of that.
+[03:58 - 04:00] So if I...
+[04:00 - 04:02] - I'm gonna tell you to,
+[04:04 - 04:09] asking you, oh, is this a procedure? Is it acid?
+[04:10 - 04:11] If not,
+[04:11 - 04:12] which
+[04:13 - 04:15] component of acid is bio-lite.
+[04:16 - 04:17] Bye.
+[04:20 - 04:21] That's it guys.
+[04:22 - 04:22] So,
+[04:23 - 04:24] I think I'll pass it.
+[04:25 - 04:27] After some thoughts
+[04:29 - 04:34] I can see that we didn't do any query trade anymore.
+[04:35 - 04:36] Um.
+[04:37 - 04:40] What is the quality to do for a tree compared to
+[04:40 - 04:43] Lucky offering because lucky offering--
+[04:43 - 04:46] Costco later, I have to hang out the paper to you guys.
+[04:47 - 04:50] and then you brought some creativity, you brought it all.
+[04:50 - 04:52] Beautiful.
+[04:52 - 04:55] It's really beautiful, or it's really
+[04:56 - 05:01] difficult to read and I have to bring it back, I have to mark on that.
+[05:01 - 05:02] Uh...
+[05:03 - 05:20] If you know that our Bachelor of IT and Subway Engineering has been accredited by ACS, the Australian Computer Society, meaning that every single year, maybe every four or five years, they will check it on our Canvas to see that all deliverable on Canvas are not.
+[05:21 - 05:23] So Kanban is the only source of truth.
+[05:23 - 05:29] Meaning that it's not allowed to submit through any other form, like paper.
+[05:29 - 05:32] don't do paper anymore. Everything has to be on campus.
+[05:33 - 05:40] So it is checking the marking and if we just submit the matching order of marking, there will be a problem.
